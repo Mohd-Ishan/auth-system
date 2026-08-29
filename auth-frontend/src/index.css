@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  @apply bg-void text-ink font-body antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.35);
+  color: #fff;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor from the brief */
+:focus-visible {
+  outline: 2px solid theme('colors.signal.cyan');
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/*
+ * Theme tokens for the redesigned auth pages (AuthCard / FloatingInput / AuthButton).
+ * AuthLayout sets data-theme="dark"|"light" on its root element; everything
+ * inside inherits these custom properties automatically via normal CSS
+ * cascade — no per-component theme branching needed.
+ */
+[data-theme='dark'] {
+  --auth-surface: rgba(255, 255, 255, 0.06);
+  --auth-surface-strong: rgba(15, 15, 26, 0.82);
+  --auth-text: #f5f5fa;
+  --auth-text-muted: #9a9ab3;
+  --auth-border: rgba(255, 255, 255, 0.14);
+  --auth-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --auth-input-bg: rgba(255, 255, 255, 0.05);
+  --auth-outline-hover: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='light'] {
+  --auth-surface: rgba(255, 255, 255, 0.62);
+  --auth-surface-strong: rgba(255, 255, 255, 0.9);
+  --auth-text: #14141f;
+  --auth-text-muted: #5c5c72;
+  --auth-border: rgba(20, 20, 31, 0.1);
+  --auth-shadow: 0 24px 70px rgba(20, 20, 31, 0.18);
+  --auth-input-bg: rgba(255, 255, 255, 0.75);
+  --auth-outline-hover: rgba(20, 20, 31, 0.05);
+}
+
+@layer components {
+  .glass-panel {
+    @apply relative rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-2xl;
+  }
+
+  .glass-input {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3
+      text-sm text-ink placeholder:text-ink-faint
+      transition-all duration-200
+      focus:border-signal-violet/60 focus:bg-white/[0.06] focus:shadow-glow
+      focus-visible:outline-none;
+  }
+
+  .label-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl
+      bg-gradient-to-r from-signal-violet to-[#5B3DFF] px-6 py-3.5 text-sm font-semibold text-white
+      shadow-glow transition-transform duration-200 will-change-transform
+      hover:scale-[1.015] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100;
+  }
+
+  .btn-ghost {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10
+      bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-ink
+      transition-all duration-200 hover:border-white/20 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .glass-input-floating {
+    @apply w-full rounded-xl border px-4 pb-2.5 pt-4 text-sm
+      transition-all duration-200 focus:outline-none;
+    background: var(--auth-input-bg);
+    border-color: var(--auth-border);
+    color: var(--auth-text);
+  }
+}
+
+/* Respect reduced-motion preference across every custom animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,5 @@
+Drop your character assets here, e.g.:
+  nova-idle.webp    (image)
+  nova-idle.lottie  (lottie)
+  nova.glb          (3D model)
+See README.md section 4 for how to wire each type into AuthLayout's `character` prop.

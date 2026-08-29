@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verify your email</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f7;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <tr>
+            <td style="background:#111827;padding:32px;text-align:center;">
+              <h1 style="color:#ffffff;margin:0;font-size:20px;letter-spacing:0.5px;">{{appName}}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:40px 32px;">
+              <h2 style="margin:0 0 16px;color:#111827;font-size:22px;">Confirm your email address</h2>
+              <p style="margin:0 0 24px;color:#4b5563;font-size:15px;line-height:1.6;">
+                Hi {{name}}, thanks for signing up. Please confirm this is your email address by clicking the button below. This link expires in {{expiresInHours}} hours.
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+                <tr>
+                  <td style="border-radius:8px;background:#111827;">
+                    <a href="{{verifyUrl}}" style="display:inline-block;padding:14px 32px;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;border-radius:8px;">
+                      Verify Email
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:24px 0 0;color:#9ca3af;font-size:13px;line-height:1.6;">
+                If the button doesn't work, copy and paste this link into your browser:<br />
+                <a href="{{verifyUrl}}" style="color:#2563eb;word-break:break-all;">{{verifyUrl}}</a>
+              </p>
+              <p style="margin:24px 0 0;color:#9ca3af;font-size:13px;line-height:1.6;">
+                If you didn't create an account, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 32px;background:#f9fafb;text-align:center;">
+              <p style="margin:0;color:#9ca3af;font-size:12px;">&copy; {{year}} {{appName}}. All rights reserved.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
